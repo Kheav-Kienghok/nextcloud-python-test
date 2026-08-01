@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<info>
+    <id>nextcloud-python-test</id>
+    <name>Nextcloud Python Test App</name>
+
+    <summary>Python test application for Nextcloud</summary>
+
+    <description>
+    <![CDATA[
+A simple Python application used for testing and learning Nextcloud external apps.
+    ]]>
+    </description>
+
+    <version>1.0.0</version>
+    <licence>MIT</licence>
+
+    <author
+        mail="support@eduvision.live"
+        homepage="https://github.com/Kheav-Kienghok">
+        Your Name
+    </author>
+
+    <namespace>NextcloudPythonTest</namespace>
+
+    <category>tools</category>
+
+    <website>https://github.com/Kheav-Kienghok/nextcloud-python-test</website>
+    <bugs>https://github.com/Kheav-Kienghok/nextcloud-python-test/issues</bugs>
+    <repository type="git">
+        https://github.com/Kheav-Kienghok/nextcloud-python-test
+    </repository>
+
+    <dependencies>
+        <nextcloud min-version="31" max-version="35"/>
+    </dependencies>
+
+    <external-app>
+        <docker-install>
+            <registry>ghcr.io</registry>
+            <image>Kheav-Kienghok/nextcloud-python-test</image>
+            <image-tag>latest</image-tag>
+        </docker-install>
+
+        <environment-variables>
+            <variable>
+                <name>TEST_ENV_1</name>
+                <display-name>Test environment with default value</display-name>
+                <description>Test environment with default value</description>
+                <default>0</default>
+            </variable>
+
+            <variable>
+                <name>TEST_ENV_2</name>
+                <display-name>Test environment without default value</display-name>
+                <description>Test environment without default value</description>
+            </variable>
+        </environment-variables>
+
+        <routes>
+            <route>
+                <url>^/public$</url>
+                <verb>GET</verb>
+                <access_level>PUBLIC</access_level>
+            </route>
+
+            <route>
+                <url>^/user$</url>
+                <verb>GET</verb>
+                <access_level>USER</access_level>
+            </route>
+
+            <route>
+                <url>^/admin$</url>
+                <verb>GET</verb>
+                <access_level>ADMIN</access_level>
+            </route>
+
+            <route>
+                <url>^/$</url>
+                <verb>GET</verb>
+                <access_level>USER</access_level>
+            </route>
+
+            <route>
+                <url>^/ws$</url>
+                <verb>GET</verb>
+                <access_level>USER</access_level>
+            </route>
+        </routes>
+    </external-app>
+</info>
