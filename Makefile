@@ -1,14 +1,11 @@
 .DEFAULT_GOAL := help
-
 APP_ID := nextcloud_python_test
 REPO_NAME := nextcloud-python-test
 GITHUB_USER := Kheav-Kienghok
 APP_NAME := Nextcloud Python Test App
 APP_VERSION := 1.0.0
 JSON_INFO := "{\"id\":\"$(APP_ID)\",\"name\":\"$(APP_NAME)\",\"daemon_config_name\":\"manual_install\",\"version\":\"$(APP_VERSION)\",\"secret\":\"12345\",\"port\":9030}"
-
 .PHONY: help
-
 help:
 	@echo "  Welcome to $(APP_NAME) $(APP_VERSION)!"
 	@echo ""
@@ -28,9 +25,10 @@ help:
 	@echo "  register          registers the running app in the latest Nextcloud"
 .PHONY: build-push
 build-push:
+	# Local single-arch build for quick dev testing.
+	# Multi-arch release builds are handled by .github/workflows/build-push.yml on tag push.
 	# docker login ghcr.io
 	DOCKER_BUILDKIT=1 docker buildx build --push \
-		--platform linux/arm64/v8,linux/amd64 \
 		--tag ghcr.io/kheav-kienghok/nextcloud-python-test:latest .
 .PHONY: run30
 run30:
