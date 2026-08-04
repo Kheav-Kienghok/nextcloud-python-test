@@ -42,5 +42,43 @@ A simple Python application used for testing and learning Nextcloud external app
                 <description>Test environment without default value</description>
             </variable>
         </environment-variables>
+
+        <routes>
+            <route>
+                <url>^/public$</url>
+                <verb>GET</verb>
+                <access_level>PUBLIC</access_level>
+                <headers_to_exclude>[]</headers_to_exclude>
+                <bruteforce_protection>[401, 500]</bruteforce_protection>
+            </route>
+            <route>
+                <url>^/user$</url>
+                <verb>GET</verb>
+                <access_level>USER</access_level>
+                <headers_to_exclude>[]</headers_to_exclude>
+                <bruteforce_protection>[401, 500]</bruteforce_protection>
+            </route>
+            <route>
+                <url>^/admin$</url>
+                <verb>GET</verb>
+                <access_level>ADMIN</access_level>
+                <headers_to_exclude>[]</headers_to_exclude>
+                <bruteforce_protection>[401, 500]</bruteforce_protection>
+            </route>
+            <route>
+                <url>^/$</url>
+                <verb>GET</verb>
+                <access_level>USER</access_level>
+                <headers_to_exclude>[]</headers_to_exclude>
+                <bruteforce_protection>[401, 500]</bruteforce_protection>
+            </route>
+            <route>
+                <url>^/ws$</url>
+                <verb>GET</verb>
+                <access_level>USER</access_level>
+                <headers_to_exclude>[]</headers_to_exclude>
+                <bruteforce_protection>[401, 500]</bruteforce_protection>
+            </route>
+        </routes>
     </external-app>
 </info>
